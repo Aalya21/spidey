@@ -1,0 +1,246 @@
+:root {
+    --bg-main: #ddcab9;
+    --bg-alt: #b49b77;
+    --text-main: #1a1a1a;
+    --accent-red: #651f1f;
+    --accent-orange: #e17431;
+    --accent-yellow: #feb92d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Bangers', cursive;
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+
+/* SCREENS */
+.screen {
+    min-height: 100vh;
+    padding: 80px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+}
+
+/* HERO */
+.hero {
+    background:
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        url("images/hero.jpg") center/cover no-repeat;
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    font-family: 'Rubik Spray Paint', cursive;
+    font-size: 72px;
+    letter-spacing: 6px;
+    animation: fadeDown 1.2s ease;
+}
+
+.subtitle {
+    margin-top: 20px;
+    letter-spacing: 4px;
+    animation: fadeUp 1.2s ease;
+}
+
+/* INFO */
+.info img,
+.split img {
+    width: 40%;
+    border: 4px solid var(--accent-red);
+}
+
+.text {
+    max-width: 500px;
+}
+
+.text h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.text p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.quote {
+    margin-top: 20px;
+    color: var(--accent-red);
+}
+
+/* SPLIT */
+.split {
+    background: var(--bg-alt);
+}
+
+.alt {
+    flex-direction: row-reverse;
+}
+
+/* MULTIVERSE */
+.multiverse {
+    flex-direction: column;
+    text-align: center;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.card {
+    background: rgba(255,255,255,0.7);
+    padding: 20px;
+    box-shadow: 10px 10px 0 var(--accent-red);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+/* MEDIA */
+.media {
+    flex-direction: column;
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.media-card img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 3px solid var(--accent-red);
+}
+
+.media-card:hover {
+    transform: scale(1.05);
+}
+
+.media-card img {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* FINAL */
+.final {
+    background:
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url("images/hero2.jpg") center/cover no-repeat;
+    color: white;
+    text-align: center;
+}
+
+.final h2 {
+    font-size: 56px;
+    letter-spacing: 3px;
+}
+
+/* FOOTER */
+footer {
+    padding: 30px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .screen {
+        flex-direction: column;
+    }
+
+    .info img,
+    .split img {
+        width: 100%;
+    }
+
+    .cards,
+    .media-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ORIGIN SCREEN */
+.origin {
+    position: relative;
+    min-height: 100vh;
+    padding: 100px 80px;
+    background: var(--bg-main);
+    display: grid;
+    grid-template-columns: 1fr 300px 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.origin-text {
+    font-size: 17px;
+    line-height: 1.7;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.origin-left {
+    align-self: start;
+}
+
+.origin-right {
+    align-self: end;
+}
+
+.origin-text:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.origin-image img {
+    width: 100%;
+    border-radius: 50%;
+    border: 4px solid var(--accent-red);
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+/* AUTHOR + QUOTES */
+.author-name {
+    color: var(--accent-red);
+}
+
+.quote-text {
+    font-family: 'Arial', sans-serif;
+    font-size: 15px;
+    color: #333;
+    opacity: 0.85;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent-red);
+    margin: 12px 0;
+}
